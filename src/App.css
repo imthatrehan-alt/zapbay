@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Saira&display=swap');
+@import 'tailwindcss';
+@custom-variant sm1 (@media (min-width: 540px) and (max-width: 767.98px));
+/* @custom-variant md2 (@media (min-width: 968px) and (max-width: 1023.98px)); */
+@custom-variant dark (&:where(.dark, .dark *));
+/* @font-face {
+  font-family: 'Merge One';
+  src: url('./assets/fonts/MergeOne-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  } */
+@theme {
+  /* Light Mode Colors (Default) */
+  --color-bg-light: #f8f9fa;
+  --color-primary: #ff6b00;
+  --color-secondary-light: #1a1a2e;
+  --color-card-light: #ffffff;
+  --color-text-light: #1a1a2e;
+
+  /* Dark Mode Colors */
+  --color-bg-dark: #0d0d1a;
+  --color-secondary-dark: #1e1e3a;
+  --color-card-dark: #16162a;
+  --color-text-dark: #f0f0f0;
+
+  --font-narrow: 'PT Sans Narrow', sans-serif;
+  --font-saira: "Saira", sans-serif;
+}
+
+html{
+  overflow-x: hidden;
+}
+body {
+  background-color: #f8f9fa;
+  /* font-family: 'PT Sans Narrow', sans-serif; */
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+html.dark body {
+  background-color: #0d0d1a;
+}
+
+button .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-effect 600ms ease-out;
+  background-color: rgba(194, 65, 12, 0.4);
+  pointer-events: none;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.shimmer {
+  animation: shimmer 0.4s linear forwards;
+}
+@keyframes shimmer {
+  from {
+    left: 25%
+  }
+  to {
+    left:105%
+  }
+}
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-clear-button,
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Edge mein hide karega */
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important; /* IE aur Edge ke liye */
+  scrollbar-width: none !important; /* Firefox ke liye */
+  overflow-y: auto; /* Scrollability on rakhega */
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@layer utilities {
+  /* Left Scroll Animation */
+  .animate-marquee-left {
+    display: flex;
+    animation: marquee-left linear infinite;
+  }
+
+  /* Right Scroll Animation */
+  .animate-marquee-right {
+    display: flex;
+    animation: marquee-right linear infinite;
+  }
+
+  @keyframes marquee-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+}
