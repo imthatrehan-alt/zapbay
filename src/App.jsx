@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from './components/pages/Header'
-import './app.css'
+import './App.css'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './components/pages/Footer'
 import ChatBot from './components/pages/ChatBot.jsx'
